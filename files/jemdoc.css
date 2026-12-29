@@ -414,7 +414,8 @@ table.imgtable, table.imgtable td {
   order: 1;
 }
 
-.paper-box .paper-box-image img {
+.paper-box .paper-box-image img,
+.paper-box .paper-box-image video {
   max-width: 400px;
   box-shadow: 3px 3px 6px #888;
   object-fit: cover;
@@ -467,9 +468,18 @@ table.imgtable, table.imgtable td {
   width: 100%;
 }
 
-.paper-box-image img {
+.paper-box-image img,
+.paper-box-image video {
   width: 100%;
   height: auto;
+}
+
+@media (max-width: 420px) {
+  #nuwa .badge {
+    font-size: 0.625em;
+    top: 0.35em;
+    left: 0.35em;
+  }
 }
 
 .badge {
