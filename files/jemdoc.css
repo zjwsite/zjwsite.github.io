@@ -392,6 +392,58 @@ table.imgtable, table.imgtable td {
   margin-bottom: 0.5em;
 }
 
+.affiliations {
+  display: grid;
+  grid-template-columns: 8.64% 11.4% 8.64% 19.12% 13.82% 12.85% 7.95%;
+  justify-content: center;
+  align-items: center;
+  column-gap: 2.25%;
+}
+
+.affiliations > div { display: contents; }
+
+.affiliations img {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+
+/* Center the visible lettering, accounting for whitespace below each wordmark. */
+.affiliations .msra-logo { transform: translateY(3%); }
+.affiliations .msr-logo { transform: translateY(18%); }
+/* Let the transparent sides of the Tencent mark occupy part of the gap. */
+.affiliations .tencent-logo {
+  width: 120%;
+  justify-self: center;
+  transform: translateY(8%);
+}
+
+@media (max-width: 800px) {
+  .affiliations {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    max-width: 576px;
+    margin: 0 auto;
+  }
+  .affiliations > div {
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    column-gap: 4%;
+  }
+  .affiliations-early { grid-template-columns: 13% 17% 13%; }
+  .affiliations-recent { grid-template-columns: 29% 21% 19.5% 12%; }
+}
+
+@media (max-width: 590px) {
+  .affiliations { max-width: 336px; }
+  .affiliations > div { gap: 16px 6%; }
+  .affiliations-early { grid-template-columns: 22% 29% 22%; }
+  .affiliations-recent { grid-template-columns: 50% 36%; justify-items: center; }
+  .affiliations-recent .tencent-logo { width: 80%; justify-self: end; transform: translateY(-3%); }
+  .affiliations-recent .hkust-emblem { width: 58%; justify-self: start; }
+}
+
 /* =========================
    Paper Box (Pure CSS)
    ========================= */
@@ -414,7 +466,8 @@ table.imgtable, table.imgtable td {
   order: 1;
 }
 
-.paper-box .paper-box-image img {
+.paper-box .paper-box-image img,
+.paper-box .paper-box-image video {
   max-width: 400px;
   box-shadow: 3px 3px 6px #888;
   object-fit: cover;
@@ -467,19 +520,219 @@ table.imgtable, table.imgtable td {
   width: 100%;
 }
 
-.paper-box-image img {
+.paper-box-image img,
+.paper-box-image video {
   width: 100%;
   height: auto;
 }
 
-.badge {
-  position: absolute;
-  top: 0.5em;
-  left: 0.5em;
-  background-color: #004DE2;
-  color: white;
-  font-size: 0.75em;
-  padding: 0.2em 0.5em;
-  border-radius: 3px;
+/* Let the next publication fade into the page before Projects. */
+.publication-fold {
+  position: relative;
+  --preview-height: 104px;
 }
 
+#additional-publications {
+  position: relative;
+  overflow: hidden;
+  margin-inline: -10px;
+  padding-inline: 10px;
+}
+
+#additional-publications.is-folded {
+  height: var(--preview-height);
+}
+
+#additional-publications::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--preview-height);
+  background: linear-gradient(to bottom, rgba(255,255,255,.10) 12%, rgba(255,255,255,.55) 48%, white 98%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+#additional-publications.is-folded::after {
+  opacity: 1;
+  transition: none;
+}
+
+/* A little more of the preview comes into focus on hover or keyboard focus. */
+#additional-publications.is-folded::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: .22;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.publication-fold:focus-within #additional-publications.is-folded::before {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .publication-fold:hover #additional-publications.is-folded::before {
+    opacity: 0;
+  }
+  .publication-toggle[aria-expanded="false"]:hover span::after {
+    transform: translateY(2px) rotate(45deg);
+  }
+}
+
+.publication-toggle:not([hidden]) {
+  display: flex;
+  width: 100%;
+  padding: 0;
+  min-height: 44px;
+  margin: -10px 0 0;
+  border: none;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font: 15px Georgia, serif;
+  color: #354f70;
+  background: transparent;
+  cursor: pointer;
+}
+
+.publication-toggle::before, .publication-toggle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #ccd4df);
+}
+
+.publication-toggle::after { transform: scaleX(-1); }
+
+.publication-toggle[aria-expanded="false"] span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.publication-toggle span::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 3px 11px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+
+.publication-toggle[aria-expanded="true"] span::after {
+  transform: translateY(3px) rotate(225deg);
+}
+
+.publication-toggle:hover { color: #101f35; }
+.publication-toggle:focus-visible { outline: 2px solid #526f91; outline-offset: 1px; }
+
+.undergrad-intro { display: flex; align-items: center; gap: 16px; }
+.undergrad-intro img { width: min(20%, 96px); }
+
+@media (max-width: 768px) {
+  .publication-fold { --preview-height: 94px; }
+  .publication-toggle:not([hidden]) { gap: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #additional-publications.is-folded::before, #additional-publications::after,
+  .publication-toggle span::after { transition: none; }
+}
+
+@media print {
+  #additional-publications.is-folded { height: auto; overflow: visible; }
+  #additional-publications.is-folded::before, #additional-publications::after,
+  .publication-toggle:not([hidden]) { display: none; }
+}
+
+.paper-meta {
+  margin: 7px 0 4px;
+  color: #222;
+}
+
+.tech-report,
+.project-date {
+  font-style: italic;
+  color: #59606b;
+}
+
+.project-description {
+  margin-top: 5px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.lens-gallery {
+  display: grid;
+  grid-template-columns: 34% 32% 34%;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1.8;
+  overflow: hidden;
+  box-shadow: 3px 3px 6px #888;
+}
+
+#lens-turbo .lens-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: none;
+}
+
+#lens-turbo .lens-gallery img:nth-child(1) {
+  object-position: 62% center;
+}
+
+#lens-turbo .lens-gallery img:nth-child(2) {
+  object-position: 30% center;
+}
+
+#lens-turbo .lens-gallery img:nth-child(3) {
+  grid-row: span 2;
+  object-position: 51% 26%;
+}
+
+#lens-turbo .lens-gallery img:nth-child(5) {
+  object-position: 57% center;
+}
+
+#smd-family video {
+  display: block;
+}
+
+/* The 2600 x 1606 source contains 512px photos at 522px / 539px intervals.
+   Show the central 480px of each to exclude captions and JPEG edge bleed. */
+.eva-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 5 / 3;
+  box-shadow: 3px 3px 6px #888;
+}
+
+.eva-grid span {
+  background: url("../projects/mesh_track.jpg") no-repeat;
+  background-size: 541.66667% 334.58333%;
+  background-position: var(--col) var(--row);
+}
+.eva-grid span:nth-child(5n+1) { --col: 0.75472%; }
+.eva-grid span:nth-child(5n+2) { --col: 25.37736%; }
+.eva-grid span:nth-child(5n+3) { --col: 50.0%; }
+.eva-grid span:nth-child(5n+4) { --col: 74.62264%; }
+.eva-grid span:nth-child(5n+5) { --col: 99.24528%; }
+.eva-grid span:nth-child(-n+5) { --row: 1.42096%; }
+.eva-grid span:nth-child(n+6) { --row: 49.28952%; }
+.eva-grid span:nth-child(n+11) { --row: 97.15808%; }
