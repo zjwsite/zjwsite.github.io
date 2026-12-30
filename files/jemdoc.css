@@ -544,6 +544,8 @@ table.imgtable, table.imgtable td {
   height: auto;
 }
 
+.paper-image-wrapper video[role="button"] { cursor: pointer; }
+
 /* Let the next publication fade into the page before Projects. */
 .publication-fold {
   position: relative;
@@ -654,7 +656,7 @@ table.imgtable, table.imgtable td {
 .publication-toggle:focus-visible { outline: 2px solid #526f91; outline-offset: 1px; }
 
 .undergrad-intro { display: flex; align-items: center; gap: 16px; }
-.undergrad-intro img { width: min(20%, 96px); }
+.undergrad-intro img { width: min(20%, 96px); height: auto; }
 
 @media (max-width: 768px) {
   .publication-fold { --preview-height: 94px; }
@@ -694,8 +696,8 @@ table.imgtable, table.imgtable td {
   display: block;
 }
 
-/* The 2600 x 1606 source contains 512px photos at 522px / 539px intervals.
-   Show the central 480px of each to exclude captions and JPEG edge bleed. */
+/* The 1300 x 803 source contains 256px photos at 261px / 269.5px intervals.
+   Show the central 240px of each to exclude captions and JPEG edge bleed. */
 .eva-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -707,7 +709,7 @@ table.imgtable, table.imgtable td {
 }
 
 .eva-grid span {
-  background: url("../projects/mesh_track.jpg") no-repeat;
+  background: url("cards/mesh.webp") no-repeat;
   background-size: 541.66667% 334.58333%;
   background-position: var(--col) var(--row);
 }
