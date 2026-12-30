@@ -392,6 +392,16 @@ table.imgtable, table.imgtable td {
   margin-bottom: 0.5em;
 }
 
+/* Phones can use a desktop-width layout viewport and inflate long paragraphs. */
+@media screen and (max-width: 768px), screen and (hover: none) and (pointer: coarse) {
+  .about-text {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}
+
 .affiliations {
   display: grid;
   grid-template-columns: 8.64% 11.4% 8.64% 19.12% 13.82% 12.85% 7.95%;
