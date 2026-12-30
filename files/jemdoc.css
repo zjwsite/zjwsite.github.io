@@ -546,10 +546,33 @@ table.imgtable, table.imgtable td {
 
 .paper-image-wrapper video[role="button"] { cursor: pointer; }
 
+/* Keep an independent still over the player until a frame is presented. */
+.clip-card {
+  max-width: 400px;
+  box-shadow: 3px 3px 6px #888;
+}
+.paper-box .clip-card video,
+.paper-box .clip-card .first-frame {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  box-shadow: none;
+}
+.clip-card .first-frame {
+  z-index: 1;
+  background-size: cover;
+  pointer-events: none;
+}
+.clip-card.has-frame .first-frame {
+  opacity: 0;
+  transition: opacity 120ms linear;
+}
+
 .paper-image-wrapper.show-play::after,
 .paper-image-wrapper.buffering::after {
   content: "";
   position: absolute;
+  z-index: 2;
   right: 10px;
   bottom: 12px;
   pointer-events: none;
@@ -580,6 +603,7 @@ table.imgtable, table.imgtable td {
 
 @media (prefers-reduced-motion: reduce) {
   .paper-image-wrapper.buffering::after { animation: none; opacity: 1; }
+  .clip-card.has-frame .first-frame { transition: none; }
 }
 
 /* Let the next publication fade into the page before Projects. */
