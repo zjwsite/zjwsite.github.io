@@ -13,6 +13,9 @@ body {
 }
 */
 html {
+  /* Keep mobile browsers from inflating individual text blocks. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background-color: #eeeeee; 
 }
 
@@ -392,20 +395,18 @@ table.imgtable, table.imgtable td {
   margin-bottom: 0.5em;
 }
 
-/* Phones can use a desktop-width layout viewport and inflate long paragraphs. */
+/* Phones can use a desktop-width layout viewport. */
 @media screen and (max-width: 768px), screen and (hover: none) and (pointer: coarse) {
   #layout-content > .about-text,
   .honors-list,
-  .honors-list p,
-  .contribution-note {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
+  .honors-list p {
     font-size: 15px;
     line-height: 1.55;
   }
 
   .contribution-note {
     font-size: 14px;
+    line-height: 1.55;
   }
 }
 
