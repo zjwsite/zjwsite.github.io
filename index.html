@@ -48,6 +48,7 @@
 
     <p class="about-text">
     I am currently a Qingyun Program intern at Tencent IEG, working on multimodal pretraining.
+    My previous work spanned scalable post-training of multimodal generative models, as well as 3D computer vision and graphics.
     </p>
 
     <p class="about-text">
@@ -106,7 +107,9 @@
     <div class="paper-box">
     <div class="paper-box-image">
         <div class="paper-image-wrapper">
-        <img src="papers/smd-teaser-no-padding.png" alt="SMD examples across image, 3D, and video generation">
+        <video width="756" height="420" muted loop playsinline
+               poster="papers/smd-loop.jpg" preload="none" data-src="papers/smd-loop.mp4"
+               aria-label="SMD results with four Hunyuan3D and eight TRELLIS.2 models rotating and scrolling left, a MOSS-Image and Qwen-Image-2.1 gallery, and twenty Wan2.1-14B and MiniMax H3 videos."></video>
         </div>
     </div>
 
@@ -163,7 +166,7 @@
     <div class="paper-box">
     <div class="paper-box-image">
         <div class="paper-image-wrapper">
-        <img src="papers/lens.jpg" alt="Lens-Image Technical Report">
+        <img width="1296" height="720" src="papers/lens-gallery-nine.webp" alt="Lens-Image gallery with rice terraces, a cockatiel, a heart-shaped island, torii gates, a fan portrait, a compass, a ladybug, floating islands and an ice cave.">
         </div>
     </div>
 
@@ -191,7 +194,9 @@
     <div class="paper-box">
     <div class="paper-box-image">
         <div class="paper-image-wrapper">
-        <img src="papers/bringing.jpg" alt="Bringing Your Portrait to 3D Presence">
+        <video width="792" height="440" muted loop playsinline
+               poster="papers/huapi-album17-web.jpg" preload="none" data-src="papers/huapi-album17-web.mp4"
+               aria-label="Seventeen still portraits and their HuaPi animations, including a tree spirit on the last spread. Some environments are digitally composited."></video>
         </div>
     </div>
 
@@ -219,7 +224,9 @@
     <div class="paper-box">
     <div class="paper-box-image">
         <div class="paper-image-wrapper">
-        <img src="papers/fate.jpg" alt="FATE: Full-head Gaussian Avatar with Textural Editing from Monocular Video">
+        <video width="1128" height="500" muted loop playsinline
+               poster="papers/fate-daylight-web.jpg" preload="none" data-src="papers/fate-daylight-web.mp4"
+               aria-label="Six animated full-head FATE avatars at a round oak table in a sunlit office."></video>
         </div>
     </div>
 
@@ -248,8 +255,8 @@
     <div class="paper-box" id="nuwa">
     <div class="paper-box-image">
         <div class="paper-image-wrapper">
-        <video width="1280" height="640" autoplay muted loop playsinline
-               poster="papers/nuwa.jpg" src="papers/nuwa.mp4"
+        <video width="1280" height="640" muted loop playsinline
+               poster="papers/nuwa.jpg" preload="none" data-src="papers/nuwa.mp4"
                aria-label="NUWA reconstructs and animates seven 3D humans from single images."></video>
         </div>
     </div>
@@ -277,7 +284,9 @@
     <div class="paper-box">
     <div class="paper-box-image">
         <div class="paper-image-wrapper">
-        <img src="papers/humanmac_iccv.gif" alt="HumanMAC: Masked Motion Completion for Human Motion Prediction">
+        <video width="896" height="384" muted loop playsinline
+               poster="papers/humanmac-eight.jpg" preload="none" data-src="papers/humanmac-eight.mp4"
+               aria-label="In each row the berry-red figure holds the last observation while eight blue figures show possible HumanMAC futures."></video>
         </div>
     </div>
 
@@ -499,8 +508,8 @@
 <div class="paper-box" id="smd-family">
   <div class="paper-box-image">
     <div class="paper-image-wrapper">
-      <video width="1296" height="720" autoplay muted loop playsinline
-             poster="projects/smd-family.jpg" src="projects/smd-family.mp4"
+      <video width="1296" height="720" muted loop playsinline
+             poster="projects/smd-family.jpg" preload="none" data-src="projects/smd-family.mp4"
              aria-label="A rotating 3D SMD logo surrounded by eight image and video examples, including a dragon flying toward SMD-shaped clouds."></video>
     </div>
   </div>
@@ -517,13 +526,10 @@
 
 <div class="paper-box" id="lens-turbo">
   <div class="paper-box-image">
-    <!-- Lens, Section 4, Figures 10, 11 and 15. -->
-    <div class="lens-gallery" role="img" aria-label="Lens-Turbo gallery with a flower-crowned portrait, aurora, red-eyed tree frog, croissants and coffee, and Mount Fuji.">
-      <img loading="lazy" src="projects/lens-turbo/aurora.jpg" alt="">
-      <img loading="lazy" src="projects/lens-turbo/frog.jpg" alt="">
-      <img loading="lazy" src="projects/lens-turbo/floral.jpg" alt="">
-      <img loading="lazy" src="projects/lens-turbo/pastry.jpg" alt="">
-      <img loading="lazy" src="projects/lens-turbo/fuji.jpg" alt="">
+    <!-- Lens-Turbo, four-step generation, seed 615020. -->
+    <div class="paper-image-wrapper">
+      <img width="1008" height="560" src="projects/lens-turbo/script.webp"
+           alt="Lens-Turbo in black handwritten lettering over a glass lens casting a rainbow on paper." loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -590,4 +596,53 @@ CVPR 2026 -->
     Last updated: Dec. 2026
 </p>
 
+<script>
+(() => {
+  const clips = [...document.querySelectorAll('.paper-image-wrapper video[data-src]')];
+  const visible = new Set();
 
+  function load(clip) {
+    if (!clip.hasAttribute('src')) {
+      clip.preload = 'metadata';
+      clip.src = clip.dataset.src;
+    }
+  }
+
+  function sync(clip) {
+    if (document.hidden || !visible.has(clip)) {
+      clip.pause();
+      return;
+    }
+    load(clip);
+    clip.muted = true;
+    clip.play().catch(error => {
+      if (error.name === 'NotAllowedError') clip.controls = true;
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const nearby = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        load(target);
+        nearby.unobserve(target);
+      }
+    }, {rootMargin: '160px 0px'});
+    const onScreen = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+        sync(target);
+      }
+    });
+    for (const clip of clips) {
+      nearby.observe(clip);
+      onScreen.observe(clip);
+    }
+  } else {
+    clips.forEach(clip => { visible.add(clip); sync(clip); });
+  }
+  document.addEventListener('visibilitychange', () => visible.forEach(sync));
+  window.addEventListener('pageshow', () => visible.forEach(sync));
+})();
+</script>
