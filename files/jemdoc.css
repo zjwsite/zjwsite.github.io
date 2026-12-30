@@ -394,7 +394,9 @@ table.imgtable, table.imgtable td {
 
 /* Phones can use a desktop-width layout viewport and inflate long paragraphs. */
 @media screen and (max-width: 768px), screen and (hover: none) and (pointer: coarse) {
-  #layout-content > .about-text {
+  #layout-content > .about-text,
+  .honors-list,
+  .honors-list p {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     font-size: 15px;
