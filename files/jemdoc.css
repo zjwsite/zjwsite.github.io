@@ -396,11 +396,16 @@ table.imgtable, table.imgtable td {
 @media screen and (max-width: 768px), screen and (hover: none) and (pointer: coarse) {
   #layout-content > .about-text,
   .honors-list,
-  .honors-list p {
+  .honors-list p,
+  .contribution-note {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     font-size: 15px;
     line-height: 1.55;
+  }
+
+  .contribution-note {
+    font-size: 14px;
   }
 }
 
