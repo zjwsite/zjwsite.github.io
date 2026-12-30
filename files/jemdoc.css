@@ -546,6 +546,42 @@ table.imgtable, table.imgtable td {
 
 .paper-image-wrapper video[role="button"] { cursor: pointer; }
 
+.paper-image-wrapper.show-play::after,
+.paper-image-wrapper.buffering::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #0009);
+}
+
+.paper-image-wrapper.show-play::after {
+  border: 7px solid transparent;
+  border-left: 11px solid white;
+  border-right: 0;
+}
+
+/* Suppress flashes on cached starts and loop boundaries. */
+.paper-image-wrapper.buffering::after {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff7;
+  border-top-color: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: card-buffer 0.9s linear 0.5s infinite;
+}
+
+@keyframes card-buffer {
+  from { opacity: 1; transform: rotate(0); }
+  to { opacity: 1; transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-image-wrapper.buffering::after { animation: none; opacity: 1; }
+}
+
 /* Let the next publication fade into the page before Projects. */
 .publication-fold {
   position: relative;
