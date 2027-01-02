@@ -421,7 +421,7 @@
 <div class="paper-box">
   <div class="paper-box-image">
     <div class="paper-image-wrapper">
-      <img width="950" height="500" src="files/cards/tccn.webp" decoding="async" loading="lazy" alt="Towards the Automatic Modulation Classification with Adaptive Wavelet Network">
+      <img width="640" height="272" src="files/cards/AWN-still.webp" data-loop="files/cards/AWN-lite.webp" decoding="async" loading="lazy" alt="AWN applies four levels of wavelet decomposition to I/Q signal features and predicts QPSK">
     </div>
   </div>
 
@@ -449,7 +449,7 @@
 <div class="paper-box">
   <div class="paper-box-image">
     <div class="paper-image-wrapper">
-      <img width="950" height="290" src="files/cards/icassp.webp" decoding="async" loading="lazy" alt="AMC-Net: An effective network for automatic modulation classification">
+      <img width="640" height="272" src="files/cards/AMC-Net-still.webp" data-loop="files/cards/AMC-Net-lite.webp" decoding="async" loading="lazy" alt="AMC-Net uses an FFT to weight the spectrum, adds the inverse transform to the signal and predicts 8PSK using multi-scale features">
     </div>
   </div>
 
@@ -487,8 +487,21 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let animation;
 
+  const loops = [...list.querySelectorAll('img[data-loop]')].map(img => ({
+    img, still: img.getAttribute('src')
+  }));
+  function syncLoops() {
+    const play = !list.inert && !reduceMotion.matches;
+    for (const {img, still} of loops) {
+      const src = play ? img.dataset.loop : still;
+      if (img.getAttribute('src') !== src) img.src = src;
+    }
+  }
+  reduceMotion.addEventListener('change', syncLoops);
+
   function setExpanded(open) {
     list.inert = !open;
+    syncLoops();
     list.classList.toggle('is-folded', !open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.firstElementChild.textContent = open ? 'Collapse' : 'Full list';
